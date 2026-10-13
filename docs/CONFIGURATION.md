@@ -257,6 +257,13 @@ The float bar section is on this pane too. Every control except the first is dis
 | `float_bar_use_provider_order` (Keep Provider Order) | on, off | off |
 | `float_bar_dark_text` (Invert Colors) | on, off | off |
 | `float_bar_click_through` | on, off | off |
+| `float_bar_font_size` | 10 to 20 | 14 |
+
+The taskbar widget has no box background. **Taskbar font size** adjusts its
+bold quota text from 10 to 20 CSS pixels (14 by default); provider logos scale
+with the text. **Size** remains the overall scale control. Font changes apply
+live and persist after restart; the floating style retains its existing
+text size.
 
 ### Advanced
 

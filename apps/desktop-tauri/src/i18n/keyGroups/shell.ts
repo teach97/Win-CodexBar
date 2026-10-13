@@ -105,6 +105,8 @@ export const SHELL_LOCALE_KEYS = [
   "FloatBarSize",
   "FloatBarSizeHelper",
   "FloatBarSizeAriaLabel",
+  "FloatBarFontSize",
+  "FloatBarFontSizeHelper",
   "FloatBarShowResetInline",
   "FloatBarShowResetInlineHelper",
   "FloatBarShowWeekly",

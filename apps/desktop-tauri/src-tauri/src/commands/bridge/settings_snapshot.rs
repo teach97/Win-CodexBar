@@ -187,6 +187,7 @@ pub struct SettingsSnapshot {
     float_bar_show_cost: bool,
     float_bar_show_weekly: bool,
     float_bar_use_provider_order: bool,
+    float_bar_font_size: u8,
     promote_tray_icon: bool,
     claude_daily_routines_usage_visible: bool,
     claude_allow_reading_claude_code_credentials: bool,
@@ -395,6 +396,7 @@ impl From<Settings> for SettingsSnapshot {
             float_bar_show_cost: settings.float_bar_show_cost,
             float_bar_show_weekly: settings.float_bar_show_weekly,
             float_bar_use_provider_order: settings.float_bar_use_provider_order,
+            float_bar_font_size: settings.float_bar_font_size,
             promote_tray_icon: settings.promote_tray_icon,
             claude_daily_routines_usage_visible: settings.claude_daily_routines_usage_visible,
             claude_allow_reading_claude_code_credentials: settings
