@@ -1,7 +1,9 @@
-import { useCallback, useState } from "react";
-import { Field, SettingSelect, SettingToggle, type SettingsControl } from "../components/FormControls";
+import { useEffect, useState } from "react";
+import { Field, Select, SettingSelect, SettingToggle, type SettingsControl } from "../components/FormControls";
 import { useDraftNumber } from "../hooks/useDraftNumber";
 import { useLocale } from "../hooks/useLocale";
+import type { FloatBarOrientation } from "../types/bridge";
+import { getFloatBarTaskbars, type FloatBarTaskbar } from "./api";
 
 /**
  * Settings UI block for the floating capacity bar. Rendered as one row
@@ -14,6 +16,28 @@ export default function FloatBarSettingsSection({ settings, saving, set }: Setti
   const opacity = useDraftNumber(settings.floatBarOpacity);
   const scale = useDraftNumber(settings.floatBarScale);
   const fontSize = useDraftNumber(settings.floatBarFontSize ?? 14);
+  const taskbarPosition = useDraftNumber(settings.floatBarTaskbarPosition ?? 10);
+  const docked = settings.floatBarStyle === "taskbar" && settings.floatBarTaskbarDocked;
+  const [taskbars, setTaskbars] = useState<FloatBarTaskbar[]>([]);
+  useEffect(() => {
+    if (!settings.floatBarEnabled || settings.floatBarStyle !== "taskbar") return;
+    let cancelled = false;
+    void getFloatBarTaskbars().then((available) => {
+      if (!cancelled) setTaskbars(available);
+    }).catch(() => {});
+    return () => { cancelled = true; };
+  }, [settings.floatBarEnabled, settings.floatBarStyle, settings.floatBarTaskbarDocked]);
+  const monitor = settings.floatBarTaskbarMonitor ?? "";
+  const monitorOptions = [
+    { value: "", label: t("FloatBarTaskbarPrimaryMonitor") },
+    ...taskbars.map((taskbar) => ({
+      value: taskbar.id,
+      label: `${taskbar.name} (${taskbar.width} × ${taskbar.height})`,
+    })),
+    ...(monitor && !taskbars.some((taskbar) => taskbar.id === monitor)
+      ? [{ value: monitor, label: `${t("FloatBarTaskbarMonitorUnavailable")} (${monitor})` }]
+      : []),
+  ];
   const commitOpacity = () => {
     opacity.commit(opacity.draft, (value) => set({ floatBarOpacity: value }));
   };
@@ -22,6 +46,9 @@ export default function FloatBarSettingsSection({ settings, saving, set }: Setti
   };
   const commitFontSize = () => {
     fontSize.commit(fontSize.draft, (value) => set({ floatBarFontSize: value }));
+  };
+  const commitTaskbarPosition = () => {
+    taskbarPosition.commit(taskbarPosition.draft, (value) => set({ floatBarTaskbarPosition: value }));
   };
 
   return (
@@ -34,17 +61,20 @@ export default function FloatBarSettingsSection({ settings, saving, set }: Setti
           label={t("FloatBarShowFloatingBar")}
           description={t("FloatBarShowFloatingBarHelper")}
         />
-        <SettingSelect
-          ctl={ctl}
-          field="floatBarOrientation"
+        <Field
           label={t("FloatBarOrientation")}
           description={t("FloatBarOrientationHelper")}
-          disabled={saving || !settings.floatBarEnabled}
-          options={[
-            { value: "horizontal", label: t("FloatBarOrientationHorizontal") },
-            { value: "vertical", label: t("FloatBarOrientationVertical") },
-          ]}
-        />
+        >
+          <Select
+            value={docked ? "horizontal" : settings.floatBarOrientation}
+            disabled={saving || !settings.floatBarEnabled || docked}
+            options={[
+              { value: "horizontal", label: t("FloatBarOrientationHorizontal") },
+              { value: "vertical", label: t("FloatBarOrientationVertical") },
+            ]}
+            onChange={(v) => set({ floatBarOrientation: v as FloatBarOrientation })}
+          />
+        </Field>
         <SettingSelect
           ctl={ctl}
           field="floatBarStyle"
@@ -56,6 +86,44 @@ export default function FloatBarSettingsSection({ settings, saving, set }: Setti
             { value: "taskbar", label: t("FloatBarStyleTaskbar") },
           ]}
         />
+        {settings.floatBarStyle === "taskbar" && (
+          <>
+            <SettingToggle
+              ctl={ctl}
+              field="floatBarTaskbarDocked"
+              label={t("FloatBarTaskbarDocked")}
+              description={t("FloatBarTaskbarDockedHelper")}
+              disabled={saving || !settings.floatBarEnabled}
+            />
+            <SettingSelect
+              ctl={ctl}
+              field="floatBarTaskbarMonitor"
+              label={t("FloatBarTaskbarMonitor")}
+              description={t("FloatBarTaskbarMonitorHelper")}
+              disabled={saving || !settings.floatBarEnabled || !docked}
+              options={monitorOptions}
+            />
+            <Field
+              label={`${t("FloatBarTaskbarPosition")} (${taskbarPosition.draft}%)`}
+              description={t("FloatBarTaskbarPositionHelper")}
+            >
+              <input
+                type="range"
+                min={0}
+                max={100}
+                step={1}
+                value={taskbarPosition.draft}
+                disabled={saving || !settings.floatBarEnabled || !docked}
+                onChange={(e) => taskbarPosition.setDraft(Number(e.target.value))}
+                onPointerUp={commitTaskbarPosition}
+                onTouchEnd={commitTaskbarPosition}
+                onBlur={commitTaskbarPosition}
+                onKeyUp={commitTaskbarPosition}
+                aria-label={t("FloatBarTaskbarPosition")}
+              />
+            </Field>
+          </>
+        )}
         <Field
           label={`${t("FloatBarOpacity")} (${opacity.draft}%)`}
           description={t("FloatBarOpacityHelper")}

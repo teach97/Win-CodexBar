@@ -189,6 +189,9 @@ pub struct SettingsSnapshot {
     float_bar_use_provider_order: bool,
     float_bar_font_size: u8,
     float_bar_color_gradient: bool,
+    float_bar_taskbar_docked: bool,
+    float_bar_taskbar_monitor: String,
+    float_bar_taskbar_position: u8,
     promote_tray_icon: bool,
     claude_daily_routines_usage_visible: bool,
     claude_allow_reading_claude_code_credentials: bool,
@@ -399,6 +402,9 @@ impl From<Settings> for SettingsSnapshot {
             float_bar_use_provider_order: settings.float_bar_use_provider_order,
             float_bar_font_size: settings.float_bar_font_size,
             float_bar_color_gradient: settings.float_bar_color_gradient,
+            float_bar_taskbar_docked: settings.float_bar_taskbar_docked,
+            float_bar_taskbar_monitor: settings.float_bar_taskbar_monitor,
+            float_bar_taskbar_position: settings.float_bar_taskbar_position,
             promote_tray_icon: settings.promote_tray_icon,
             claude_daily_routines_usage_visible: settings.claude_daily_routines_usage_visible,
             claude_allow_reading_claude_code_credentials: settings
@@ -558,5 +564,20 @@ mod tests {
             .expect("serialize snapshot");
         assert_eq!(empty["hasProxyPassword"], serde_json::json!(false));
         assert!(empty.get("httpProxyPassword").is_none());
+    }
+
+    #[test]
+    fn taskbar_placement_snapshot_uses_the_camel_case_contract() {
+        let settings = Settings {
+            float_bar_taskbar_docked: true,
+            float_bar_taskbar_monitor: r"\\.\DISPLAY2".to_string(),
+            float_bar_taskbar_position: 72,
+            ..Settings::default()
+        };
+        let json = serde_json::to_value(SettingsSnapshot::from(settings))
+            .expect("serialize docking snapshot");
+        assert_eq!(json["floatBarTaskbarDocked"], true);
+        assert_eq!(json["floatBarTaskbarMonitor"], r"\\.\DISPLAY2");
+        assert_eq!(json["floatBarTaskbarPosition"], 72);
     }
 }

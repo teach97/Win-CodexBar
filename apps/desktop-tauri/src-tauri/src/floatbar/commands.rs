@@ -18,3 +18,8 @@ pub fn resize_float_bar(app: AppHandle, width: f64, height: f64) -> Result<(), S
     }
     Ok(())
 }
+
+#[tauri::command]
+pub fn get_float_bar_taskbars() -> Vec<super::taskbar::TaskbarSnapshot> {
+    super::taskbar::list()
+}

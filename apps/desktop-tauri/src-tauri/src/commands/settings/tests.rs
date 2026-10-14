@@ -931,3 +931,18 @@ fn provider_accent_color_patch_ignores_unknown_provider() {
     .unwrap();
     assert_eq!(snapshot["providerAccentColors"], serde_json::json!({}));
 }
+
+#[test]
+fn taskbar_docking_update_crosses_the_bridge_without_refreshing_provider_data() {
+    let update: SettingsUpdate = serde_json::from_value(serde_json::json!({
+        "floatBarTaskbarDocked": true,
+        "floatBarTaskbarMonitor": r"\\.\DISPLAY2",
+        "floatBarTaskbarPosition": 72,
+    }))
+    .expect("deserialize docking update");
+    assert!(!update.refreshes_provider_data());
+    let patch = update.float_bar_patch();
+    assert_eq!(patch.docked, Some(true));
+    assert_eq!(patch.monitor.as_deref(), Some(r"\\.\DISPLAY2"));
+    assert_eq!(patch.position, Some(72));
+}

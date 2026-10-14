@@ -75,6 +75,9 @@ const settings: SettingsSnapshot = makeSettings({
   floatBarOpacity: 0.9,
   floatBarFontSize: 14,
   floatBarColorGradient: true,
+  floatBarTaskbarDocked: false,
+  floatBarTaskbarMonitor: "",
+  floatBarTaskbarPosition: 10,
 });
 
 describe("AboutTab", () => {

@@ -184,6 +184,7 @@ macro_rules! bridge_commands {
         tray_visibility::tray_visibility_status,
         tray_bridge::proof_activate_tray_item,
         floatbar::resize_float_bar,
+        floatbar::get_float_bar_taskbars,
         ]
     };
 }
