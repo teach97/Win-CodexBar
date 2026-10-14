@@ -390,6 +390,10 @@ Import rules:
 - An older file with `ui_language` but no `ui_language_follows_system` turns System off, so it keeps the chosen language.
 - The older `provider_usage_thresholds` key is accepted on import.
 
+Each remaining-quota row uses a continuous green (100%) → yellow (50%) → red
+(0%) color scale. The five-hour and weekly rows are colored independently;
+missing quotas retain the normal text color.
+
 ## Provider switcher keys
 
 The tray panel switches providers from the keyboard. The keys work only inside the panel; they aren't global hotkeys.
