@@ -115,6 +115,13 @@ export default function FloatBarSettingsSection({ settings, saving, set }: Setti
         </Field>
         <SettingToggle
           ctl={ctl}
+          field="floatBarColorGradient"
+          label={t("FloatBarColorGradient")}
+          description={t("FloatBarColorGradientHelper")}
+          disabled={saving || !settings.floatBarEnabled || settings.floatBarStyle !== "taskbar"}
+        />
+        <SettingToggle
+          ctl={ctl}
           field="floatBarShowCost"
           label={t("FloatBarShowCost")}
           description={t("FloatBarShowCostDescription")}

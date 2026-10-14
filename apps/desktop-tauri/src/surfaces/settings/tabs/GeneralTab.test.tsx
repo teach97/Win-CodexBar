@@ -114,6 +114,7 @@ const settings: SettingsSnapshot = makeSettings({
   floatBarOpacity: 0.9,
   floatBarScale: 100,
   floatBarFontSize: 14,
+  floatBarColorGradient: true,
   floatBarOrientation: "horizontal",
   floatBarStyle: "floating",
   floatBarClickThrough: false,

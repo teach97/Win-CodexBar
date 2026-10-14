@@ -258,6 +258,7 @@ The float bar section is on this pane too. Every control except the first is dis
 | `float_bar_dark_text` (Invert Colors) | on, off | off |
 | `float_bar_click_through` | on, off | off |
 | `float_bar_font_size` | 10 to 20 | 14 |
+| `float_bar_color_gradient` (Taskbar color gradient) | on, off | on |
 
 The taskbar widget has no box background. **Taskbar font size** adjusts its
 bold quota text from 10 to 20 CSS pixels (14 by default); provider logos scale
@@ -393,6 +394,9 @@ Import rules:
 Each remaining-quota row uses a continuous green (100%) → yellow (50%) → red
 (0%) color scale. The five-hour and weekly rows are colored independently;
 missing quotas retain the normal text color.
+**Remaining quota color gradient** enables this coloring by default. Disable
+it to restore the normal text color. The setting applies immediately, persists
+after restart, and is included in preferences export/import.
 
 ## Provider switcher keys
 

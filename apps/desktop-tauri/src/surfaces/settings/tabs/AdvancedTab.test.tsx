@@ -28,6 +28,7 @@ const settings: SettingsSnapshot = makeSettings({
   claudeAvoidKeychainPrompts: true,
   floatBarOpacity: 0.9,
   floatBarFontSize: 14,
+  floatBarColorGradient: true,
 });
 
 describe("AdvancedTab", () => {

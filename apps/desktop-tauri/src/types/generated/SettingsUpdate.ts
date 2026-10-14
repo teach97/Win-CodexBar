@@ -57,7 +57,7 @@ providerHiddenUsageItemIds?: { [key in string]: Array<string> },
 /**
  * Map of provider CLI name → accent color `#RRGGBB`; `null` clears the override.
  */
-providerAccentColors?: { [key in string]: string | null }, floatBarEnabled?: boolean, floatBarOpacity?: number, floatBarScale?: number, floatBarOrientation?: string, floatBarStyle?: string, floatBarClickThrough?: boolean, floatBarProviderIds?: Array<string>, floatBarDarkText?: boolean, floatBarShowResetInline?: boolean, floatBarShowCost?: boolean, floatBarShowWeekly?: boolean, floatBarUseProviderOrder?: boolean, floatBarFontSize?: number, promoteTrayIcon?: boolean, claudeDailyRoutinesUsageVisible?: boolean, alibabaTokenPlanRegion?: string, 
+providerAccentColors?: { [key in string]: string | null }, floatBarEnabled?: boolean, floatBarOpacity?: number, floatBarScale?: number, floatBarOrientation?: string, floatBarStyle?: string, floatBarClickThrough?: boolean, floatBarProviderIds?: Array<string>, floatBarDarkText?: boolean, floatBarShowResetInline?: boolean, floatBarShowCost?: boolean, floatBarShowWeekly?: boolean, floatBarUseProviderOrder?: boolean, floatBarFontSize?: number, floatBarColorGradient?: boolean, promoteTrayIcon?: boolean, claudeDailyRoutinesUsageVisible?: boolean, alibabaTokenPlanRegion?: string, 
 /**
  * Optional user-entered Copilot seat AI-credit allowance; `null` clears it.
  */
