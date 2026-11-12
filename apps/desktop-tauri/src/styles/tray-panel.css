@@ -7,6 +7,9 @@
 :root {
   --mac-panel-bg: #dedee2;
 }
+:root[data-theme="dark"] {
+  --mac-panel-bg: #2b2b2e;
+}
 html:has(.tray-panel-reveal),
 body:has(.tray-panel-reveal),
 .tray-panel-reveal {
