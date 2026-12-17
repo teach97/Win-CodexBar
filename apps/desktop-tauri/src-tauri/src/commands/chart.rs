@@ -116,6 +116,7 @@ pub struct ProviderLocalUsageSummary {
 pub struct LocalModelUsage {
     pub model: String,
     pub cost_usd: Option<f64>,
+    #[ts(type = "number")]
     pub total_tokens: u64,
 }
 

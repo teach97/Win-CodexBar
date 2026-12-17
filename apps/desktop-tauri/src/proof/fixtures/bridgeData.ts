@@ -207,6 +207,13 @@ export function providerChartData(
           topModel: spend.model,
           estimateNote: "Estimated from local logs",
           tokenCostUpdatedAtMs: now.getTime(),
+          models: [
+            {
+              model: spend.model,
+              costUsd: Number((spend.daily * 30).toFixed(2)),
+              totalTokens: spend.tokensPerDay * 30,
+            },
+          ],
         }
       : null,
     tokensHistory: days.map((daysAgo) => ({

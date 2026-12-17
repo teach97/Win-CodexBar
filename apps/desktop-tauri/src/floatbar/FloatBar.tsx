@@ -867,6 +867,7 @@ export default function FloatBar({ state }: { state: BootstrapState }) {
                 scale={scale}
                 fontSize={fontSize}
                 colorGradient={settings.floatBarColorGradient ?? true}
+                resetRelative={settings.resetTimeRelative}
                 canDrag={!docked}
                 style={brandStyle(getProviderIcon(p.providerId).brandColor)}
               />

@@ -36,6 +36,15 @@ describe("tray card stylesheet", () => {
   });
 });
 
+describe("modern tray look under the Dark theme", () => {
+  it("overrides the hard-coded light palette and surface fill", () => {
+    const dark = ruleBlock(modern, '[data-theme="dark"] .menu-surface--tray.menu-surface--modern');
+    expect(dark).toContain("--mac-text: rgba(255, 255, 255");
+    expect(dark).toContain("--mac-panel-fill:");
+    expect(dark).toContain("--mac-separator: rgba(255, 255, 255");
+  });
+});
+
 describe("per-surface tint token", () => {
   it("replaces the tray-only dark-tint overrides", () => {
     for (const selector of [
@@ -85,7 +94,9 @@ describe("modern tray stylesheet", () => {
     expect(selectors.length).toBeGreaterThan(20);
     for (const group of selectors) {
       for (const selector of group.split(",")) {
-        expect(selector.trim(), group).toMatch(/^\.menu-surface--tray\.menu-surface--modern\b/);
+        expect(selector.trim(), group).toMatch(
+          /^(\[data-theme="dark"\] )?\.menu-surface--tray\.menu-surface--modern\b/,
+        );
       }
     }
   });

@@ -40,6 +40,11 @@ const model: InlineDashboardModel = {
     },
   ],
   detailLines: ["Top model: gpt-5", "Estimated from local logs"],
+  modelsTitle: "Models · 30d",
+  models: [
+    { name: "claude-opus-5-5", value: "$21.10 · 8.2M tokens" },
+    { name: "claude-haiku-5-5", value: "$4.32 · 3.1M tokens" },
+  ],
 };
 
 describe("bar geometry", () => {
@@ -129,7 +134,7 @@ describe("InlineDashboard", () => {
       summary: {
         todayCost: null, thirtyDayCost: null, thirtyDayTokens: 1000,
         periodCost: null, periodTokens: 1000, reportingPeriod: "rolling:30",
-        latestTokens: 1000, topModel: null, estimateNote: "", tokenCostUpdatedAtMs: 0,
+        latestTokens: 1000, topModel: null, estimateNote: "", tokenCostUpdatedAtMs: 0, models: [],
       },
       costHistory: [{ date: "2026-10-21", value: null }],
       tokensHistory: [{ date: "2026-10-21", tokens: 1000 }],
@@ -204,13 +209,23 @@ describe("InlineDashboard", () => {
     expect(scale).toHaveTextContent("$8");
   });
 
+  it("lists the models under the title with their cost", () => {
+    const { container } = renderExpanded();
+    const section = container.querySelector(".card-dash__models")!;
+    expect(section).toHaveTextContent("Models · 30d");
+    expect(section).toHaveTextContent("claude-opus-5-5");
+    expect(section).toHaveTextContent("$21.10 · 8.2M tokens");
+  });
+
   it("omits the chart and windows when there are none", () => {
     const { container } = renderExpanded({
       ...model,
       points: [],
       windows: [],
       detailLines: [],
+      models: [],
     });
+    expect(container.querySelector(".card-dash__models")).toBeNull();
     expect(container.querySelector(".card-dash__chart")).toBeNull();
     expect(container.querySelector(".card-dash__windows")).toBeNull();
     expect(container.querySelector(".card-dash__details")).toBeNull();

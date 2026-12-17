@@ -313,6 +313,26 @@ describe("FloatBar", () => {
     });
   });
 
+  it("lists each taskbar row's reset time in the hover tooltip", async () => {
+    const sessionReset = new Date(Date.now() + (1 * 60 + 43) * 60_000 + 30_000).toISOString();
+    const weeklyReset = new Date(Date.now() + (25 * 60 + 5) * 60_000).toISOString();
+    const provider = snapshot("claude", "Claude", 9, {
+      resetsAt: sessionReset,
+      secondary: { used: 87, resetsAt: weeklyReset },
+    });
+    provider.primary.windowMinutes = 300;
+    provider.secondary!.windowMinutes = 7 * 24 * 60;
+    tauriMocks.getCachedProviders.mockResolvedValue([provider]);
+
+    const { container } = renderFloatBar(bootstrap({ floatBarStyle: "taskbar" }));
+    await waitFor(() => {
+      const title = container.querySelector(".floatbar__pill")?.getAttribute("title");
+      expect(title).toBe(
+        "Claude\n5h: 91% remaining · Resets in 1h 43m\nWeekly: 13% remaining · Resets in 1d 1h",
+      );
+    });
+  });
+
   it("shows Antigravity quotas in the same 5-hour then weekly order", async () => {
     const provider = snapshot("antigravity", "Antigravity", 13, { secondary: { used: 55 } });
     provider.primary.windowMinutes = 300;

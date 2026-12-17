@@ -28,6 +28,8 @@ const STRINGS: Partial<Record<LocaleKey, string>> = {
   IncompleteRequestsLabel: "Incomplete",
   IncompleteRequestsDetail: "{} requests had no final usage",
   UsageSpendTokens: "tokens",
+  UsageSpendModels: "Models",
+  UsageSpendUnpriced: "Unpriced",
 };
 const t = (key: LocaleKey) => STRINGS[key] ?? key;
 
@@ -43,6 +45,7 @@ function summary(overrides: Partial<ProviderLocalUsageSummary> = {}): ProviderLo
     topModel: "gpt-5.1-codex",
     estimateNote: "Estimated from local logs",
     tokenCostUpdatedAtMs: 0,
+    models: [],
     ...overrides,
   };
 }
@@ -188,6 +191,36 @@ describe("inlineDashboardModel", () => {
     expect(model?.detailLines).toEqual([
       "Top model: claude-opus-4-5-20251101-…",
       "Estimated from local logs",
+    ]);
+  });
+
+  it("lists the History window's models with cost and tokens, unpriced ones without a price", () => {
+    const model = inlineDashboardModel({
+      ...base,
+      summary: summary({
+        models: [
+          { model: "claude-opus-5-5", costUsd: 30.5, totalTokens: 9_000_000 },
+          { model: "mystery-model", costUsd: null, totalTokens: 1200 },
+        ],
+      }),
+      quotaHistory: null,
+    });
+    expect(model?.modelsTitle).toBe("Models · 30d");
+    expect(model?.models).toEqual([
+      { name: "claude-opus-5-5", value: "$30.50 · 9M tokens" },
+      { name: "mystery-model", value: "Unpriced · 1K tokens" },
+    ]);
+  });
+
+  it("caps the model list at five rows", () => {
+    const many = Array.from({ length: 8 }, (_, index) => ({
+      model: `model-${index}`,
+      costUsd: 10 - index,
+      totalTokens: 1000,
+    }));
+    const model = inlineDashboardModel({ ...base, summary: summary({ models: many }), quotaHistory: null });
+    expect(model?.models.map((row) => row.name)).toEqual([
+      "model-0", "model-1", "model-2", "model-3", "model-4",
     ]);
   });
 

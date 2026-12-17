@@ -3,4 +3,4 @@
 /**
  * One model's local cost and tokens; `cost_usd` is `None` for an unpriced model.
  */
-export type LocalModelUsage = { model: string, costUsd: number | null, totalTokens: bigint, };
+export type LocalModelUsage = { model: string, costUsd: number | null, totalTokens: number, };

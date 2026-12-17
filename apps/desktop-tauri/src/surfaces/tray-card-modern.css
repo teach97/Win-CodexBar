@@ -287,3 +287,28 @@
   padding: 10px 16px;
   min-width: 0;
 }
+
+/* ── Dark app theme: the same look on a dark tinted surface ──
+ * The rules above hard-code the light palette, so without this block the
+ * modern panel stayed light under the Dark theme. */
+[data-theme="dark"] .menu-surface--tray.menu-surface--modern {
+  --mac-text: rgba(255, 255, 255, 0.88);
+  --mac-text-2: rgba(255, 255, 255, 0.58);
+  --mac-text-3: rgba(255, 255, 255, 0.3);
+  --mac-track: rgba(255, 255, 255, 0.14);
+  --mac-divider: rgba(255, 255, 255, 0.16);
+  --mac-separator: rgba(255, 255, 255, 0.12);
+  --mac-panel-fill:
+    radial-gradient(120% 55% at 0% 0%, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 62%),
+    linear-gradient(168deg, #34343b 0%, #2c2c32 42%, #26262c 100%);
+
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .menu-surface--tray.menu-surface--modern .provider-grid__item:not(.provider-grid__item--active):hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+[data-theme="dark"] .menu-surface--tray.menu-surface--modern .provider-grid--tabs .provider-grid__weekly-track {
+  background: rgba(255, 255, 255, 0.2);
+}

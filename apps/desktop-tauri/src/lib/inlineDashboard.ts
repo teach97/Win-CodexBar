@@ -5,7 +5,12 @@ import type {
   ProviderLocalUsageSummary,
   QuotaWindowHistoryPoint,
 } from "../types/bridge";
-import { parseCostPeriod, periodCostLabel, periodTokensLabel } from "./costPeriod";
+import {
+  costPeriodShortLabel,
+  parseCostPeriod,
+  periodCostLabel,
+  periodTokensLabel,
+} from "./costPeriod";
 import { formatCostAmount } from "./cardCost";
 
 type Translate = (key: LocaleKey) => string;
@@ -36,6 +41,11 @@ export interface DashboardWindowRow {
   note: string | null;
 }
 
+export interface DashboardModelRow {
+  name: string;
+  value: string;
+}
+
 export interface InlineDashboardModel {
   kpis: DashboardKpi[];
   points: DashboardPoint[];
@@ -43,6 +53,10 @@ export interface InlineDashboardModel {
   scaleLabel: string | null;
   windows: DashboardWindowRow[];
   detailLines: string[];
+  /** Heading of the model list ("Models · 30d"). */
+  modelsTitle: string;
+  /** Highest-cost models of the History window. */
+  models: DashboardModelRow[];
 }
 
 export interface InlineDashboardInput {
@@ -62,6 +76,8 @@ export interface InlineDashboardInput {
 const MAX_WINDOWS = 4;
 /** The histogram stays a fixed 30 days, whatever the History window is. */
 const CHART_DAYS = 30;
+/** Models listed under the dashboard, highest cost first. */
+const MODEL_LIMIT = 5;
 const SEVEN_DAYS = "rolling:7";
 
 const compactCount0 = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 0 });
@@ -178,6 +194,17 @@ function windowRow(
   };
 }
 
+/** The History window's models, highest cost first; the backend already orders them. */
+function modelRows(input: InlineDashboardInput): DashboardModelRow[] {
+  const { summary, t } = input;
+  return (summary?.models ?? []).slice(0, MODEL_LIMIT).map((usage) => {
+    const tokens = usage.totalTokens;
+    const cost = usage.costUsd == null ? t("UsageSpendUnpriced") : formatCostAmount(usage.costUsd, "USD");
+    const value = tokens > 0 ? `${cost} · ${compactCount(tokens)} ${t("UsageSpendTokens")}` : cost;
+    return { name: shortModelName(usage.model), value };
+  });
+}
+
 function chartPoints(input: InlineDashboardInput): DashboardPoint[] {
   const tokensByDate = new Map(input.tokensHistory.map((point) => [point.date, point.tokens]));
   return input.costHistory.slice(-CHART_DAYS).map((point) => {
@@ -253,6 +280,8 @@ export function inlineDashboardModel(input: InlineDashboardInput): InlineDashboa
     );
   }
 
+  const models = modelRows(input);
+  const modelsTitle = `${t("UsageSpendModels")} · ${costPeriodShortLabel(summary.reportingPeriod, t)}`;
   const points = chartPoints(input);
   const maxValue = Math.max(0, ...points.flatMap((point) => (point.value == null ? [] : [point.value])));
   const scaleLabel = points.length > 0 && maxValue > 0 ? compactCurrency(maxValue) : null;
@@ -276,6 +305,8 @@ export function inlineDashboardModel(input: InlineDashboardInput): InlineDashboa
       scaleLabel: null,
       windows: [],
       detailLines,
+      modelsTitle,
+      models,
     };
   }
 
@@ -326,7 +357,7 @@ export function inlineDashboardModel(input: InlineDashboardInput): InlineDashboa
       days > 7
         ? [today, windowCost, latestTokens, windowTokens, periodCost, periodTokens, ...sevenDay]
         : [today, windowCost, latestTokens, windowTokens];
-    return { kpis, points, maxValue, scaleLabel, windows, detailLines };
+    return { kpis, points, maxValue, scaleLabel, windows, detailLines, modelsTitle, models };
   }
 
   return {
@@ -336,5 +367,7 @@ export function inlineDashboardModel(input: InlineDashboardInput): InlineDashboa
     scaleLabel,
     windows,
     detailLines,
+    modelsTitle,
+    models,
   };
 }
