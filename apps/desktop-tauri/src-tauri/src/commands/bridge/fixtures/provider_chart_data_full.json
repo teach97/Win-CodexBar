@@ -40,7 +40,8 @@
     "topModel": "claude-sonnet",
     "estimateNote": "Estimated from local logs",
     "tokenCostUpdatedAtMs": 1764324000000,
-    "incompleteRequestCount": 3
+    "incompleteRequestCount": 3,
+    "models": []
   },
   "tokensHistory": [
     {

@@ -304,6 +304,7 @@ fn full_provider_chart_data_wire_shape() {
             estimate_note: "Estimated from local logs".to_string(),
             token_cost_updated_at_ms: 1_764_324_000_000,
             incomplete_request_count: Some(3),
+            models: Vec::new(),
         }),
         tokens_history: vec![DailyTokenPoint {
             date: "2026-11-28".to_string(),
