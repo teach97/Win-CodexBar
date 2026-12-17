@@ -25,7 +25,7 @@ export interface FloatBarTaskbar {
 }
 
 export function getFloatBarTaskbars(): Promise<FloatBarTaskbar[]> {
-  return invoke<FloatBarTaskbar[]>("get_float_bar_taskbars");
+  return invoke<FloatBarTaskbar[]>(COMMANDS.get_float_bar_taskbars);
 }
 
 /** Window label used by the floatbar webview. */
