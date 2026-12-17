@@ -235,6 +235,39 @@ describe("inlineDashboardModel", () => {
     });
     expect(model?.kpis.map((kpi) => kpi.value)).toEqual(["—", "—", "—", "—"]);
   });
+  it("adds 7-day cost and tokens summed from the daily history", () => {
+    const model = inlineDashboardModel({
+      ...base,
+      costHistory: [{ date: "2026-10-04", value: 100 }, ...days],
+      tokensHistory: [
+        { date: "2026-10-04", tokens: 1_000_000 },
+        { date: "2026-10-05", tokens: 20_000 },
+        { date: "2026-10-11", tokens: 380_000 },
+      ],
+      now: new Date(2026, 9, 11, 12),
+      summary: summary(),
+      quotaHistory: null,
+    });
+    expect(model?.kpis.slice(4)).toEqual([
+      { title: "7d cost", value: "$10.00", emphasis: false },
+      { title: "7d tokens", value: "400K", emphasis: false },
+    ]);
+  });
+
+  it("does not repeat 7-day KPIs for a 7-day history", () => {
+    const model = inlineDashboardModel({
+      ...base,
+      now: new Date(2026, 9, 11, 12),
+      summary: summary({ reportingPeriod: "rolling:7" }),
+      quotaHistory: null,
+    });
+    expect(model?.kpis.map((kpi) => kpi.title)).toEqual([
+      "Today",
+      "7d cost",
+      "Latest tokens",
+      "7d tokens",
+    ]);
+  });
 });
 
 describe("shortModelName", () => {
