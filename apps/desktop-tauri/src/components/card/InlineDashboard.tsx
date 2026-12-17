@@ -75,17 +75,17 @@ function UsageBars({
   );
 }
 
-/** The model's six-KPI layout (a History window longer than the quota window). */
-const SIX_KPI_LAYOUT = 6;
-const SIX_KPI_HISTORY_INDEX = 4;
-
 /**
- * Collapsed summary: today, then the selected History window. In the six-KPI
- * layout that window follows the quota window's KPIs; elsewhere it is the
- * second KPI.
+ * Collapsed summary: today, then the selected History window cost. That KPI
+ * is second, except when the quota-window KPIs precede it: the eight-KPI
+ * layout (window KPIs, History KPIs, then the 7-day pair), or the six-KPI
+ * window layout when no 7-day KPIs were appended (its window cost at index 1
+ * is the emphasised KPI). The current window's cost is emphasised; the
+ * History window's is not.
  */
 export function summaryKpis(kpis: DashboardKpi[]): DashboardKpi[] {
-  const history = kpis.length === SIX_KPI_LAYOUT ? kpis[SIX_KPI_HISTORY_INDEX] : kpis[1];
+  const history =
+    kpis.length === 8 || (kpis.length === 6 && kpis[1]?.emphasis) ? kpis[4] : kpis[1];
   return [kpis[0], history].filter((kpi): kpi is DashboardKpi => kpi != null);
 }
 

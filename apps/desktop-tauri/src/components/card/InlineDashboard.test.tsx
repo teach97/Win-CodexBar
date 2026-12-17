@@ -79,14 +79,40 @@ describe("summaryKpis", () => {
     ]);
   });
 
-  it("takes the History KPI, not the quota window, in the six-KPI layout", () => {
-    const six = [
+  it("takes the History KPI, not the quota window, in the eight-KPI window layout", () => {
+    const eight = [
       kpi("Today"),
-      kpi("Current window"),
+      { title: "Current window", value: "1", emphasis: true },
       kpi("Latest"),
       kpi("Window tokens"),
       kpi("30d cost"),
       kpi("30d tokens"),
+      kpi("7d cost"),
+      kpi("7d tokens"),
+    ];
+    expect(titles(summaryKpis(eight))).toEqual(["Today", "30d cost"]);
+  });
+
+  it("takes the History KPI in the six-KPI window layout without 7-day KPIs", () => {
+    const six = [
+      kpi("Today"),
+      { title: "Current window", value: "1", emphasis: true },
+      kpi("Latest"),
+      kpi("Window tokens"),
+      kpi("30d cost"),
+      kpi("30d tokens"),
+    ];
+    expect(titles(summaryKpis(six))).toEqual(["Today", "30d cost"]);
+  });
+
+  it("takes the second KPI in the six-KPI layout with the 7-day pair appended", () => {
+    const six = [
+      kpi("Today"),
+      kpi("30d cost"),
+      kpi("Latest"),
+      kpi("30d tokens"),
+      kpi("7d cost"),
+      kpi("7d tokens"),
     ];
     expect(titles(summaryKpis(six))).toEqual(["Today", "30d cost"]);
   });
