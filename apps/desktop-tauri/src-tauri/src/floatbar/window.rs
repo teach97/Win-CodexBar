@@ -249,7 +249,7 @@ pub fn show(app: &tauri::AppHandle, settings: &codexbar::settings::Settings) -> 
     let style = settings.float_bar_style.as_str();
     let click_through = settings.float_bar_click_through;
     if let Some(window) = app.get_webview_window(FLOATBAR_LABEL) {
-        super::taskbar::apply(&window, &settings)?;
+        super::taskbar::apply(&window, settings)?;
         apply_opacity(&window, opacity);
         apply_click_through(&window, click_through);
         if !super::taskbar::is_docked() {
@@ -332,7 +332,7 @@ pub fn show(app: &tauri::AppHandle, settings: &codexbar::settings::Settings) -> 
 
     apply_opacity(&win, opacity);
     apply_click_through(&win, click_through);
-    super::taskbar::apply(&win, &settings)?;
+    super::taskbar::apply(&win, settings)?;
     present(&win)
 }
 
